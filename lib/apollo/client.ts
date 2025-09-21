@@ -6,5 +6,34 @@ const httpLink = new HttpLink({
 
 export const apolloClient = new ApolloClient({
     link: httpLink,
-    cache: new InMemoryCache()
+    cache: new InMemoryCache({
+        typePolicies: {
+            Pokemon: {
+                keyFields: ['id'],
+                fields: {
+                    evolutions: {
+                        merge(existing, incoming) {
+                            return incoming;
+                        }
+                    },
+                    attacks: {
+                        merge(existing, incoming) {
+                            return incoming;
+                        }
+                    }
+                }
+            },
+        },
+    }),
+    defaultOptions: {
+        watchQuery: {
+            fetchPolicy: 'cache-and-network',
+            errorPolicy: 'all',
+            notifyOnNetworkStatusChange: true,
+        },
+        query: {
+            fetchPolicy: 'cache-first',
+            errorPolicy: 'all',
+        },
+    },
 })
