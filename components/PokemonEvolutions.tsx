@@ -4,6 +4,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent } from '@/components/ui/card';
 import {Pokemon} from "@/types/pokemons";
+import Image from "next/image";
 
 interface PokemonEvolutionsProps {
     evolutions: Pokemon[];
@@ -30,10 +31,12 @@ const PokemonEvolutions = ({ evolutions }: PokemonEvolutionsProps) => {
                         >
                             <div className="text-center">
                                 <div className="w-20 h-20 mx-auto mb-4 bg-gray-50 rounded-lg flex items-center justify-center group-hover:bg-gray-100 transition-colors">
-                                    <img
+                                    <Image
                                         src={evolution.image}
                                         alt={evolution.name}
-                                        className="w-16 h-16 object-contain group-hover:scale-110 transition-transform duration-200"
+                                        className="object-contain group-hover:scale-110 transition-transform duration-200"
+                                        width={64}
+                                        height={64}
                                     />
                                 </div>
 

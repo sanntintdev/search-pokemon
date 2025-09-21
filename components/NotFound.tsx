@@ -16,7 +16,7 @@ const PokemonNotFound = ({ searchQuery }: PokemonNotFoundProps) => {
                 <h2 className="text-2xl font-bold text-gray-800 mb-2">Pokémon Not Found</h2>
                 {searchQuery && (
                     <p className="text-gray-600 mb-4">
-                        No Pokémon found with the name "{searchQuery}"
+                        No Pokémon found with the name {`"${searchQuery}"`}
                     </p>
                 )}
                 <p className="text-gray-500 text-sm">
@@ -28,7 +28,7 @@ const PokemonNotFound = ({ searchQuery }: PokemonNotFoundProps) => {
                 <h3 className="font-semibold mb-2">Search Tips:</h3>
                 <ul className="text-sm space-y-1">
                     <li>• Try searching with exact Pokémon names</li>
-                    <li>• Use proper capitalization (e.g., "Pikachu")</li>
+                    <li>• Use proper capitalization</li>
                     <li>• Check for typos in the name</li>
                 </ul>
             </div>

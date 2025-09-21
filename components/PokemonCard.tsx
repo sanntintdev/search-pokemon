@@ -6,6 +6,7 @@ import PokemonAttacks from './PokemonAttacks';
 import PokemonEvolutions from './PokemonEvolutions';
 import { Card, CardContent } from '@/components/ui/card';
 import {Pokemon} from "@/types/pokemons";
+import Image from "next/image";
 
 interface PokemonCardProps {
     pokemon: Pokemon;
@@ -14,17 +15,17 @@ interface PokemonCardProps {
 const PokemonCard = ({ pokemon }: PokemonCardProps) => {
     return (
         <div className="space-y-6">
-            {/* Main Pokemon Info Card */}
             <Card className="border-0 shadow-sm">
                 <CardContent className="p-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        {/* Left side - Image and basic info */}
                         <div className="text-center lg:text-left">
                             <div className="w-64 h-64 mx-auto lg:mx-0 mb-6 bg-gray-50 rounded-2xl flex items-center justify-center">
-                                <img
+                                <Image
                                     src={pokemon.image}
                                     alt={pokemon.name}
-                                    className="w-48 h-48 object-contain"
+                                    className="object-contain"
+                                    width={192}
+                                    height={192}
                                 />
                             </div>
 
@@ -50,9 +51,7 @@ const PokemonCard = ({ pokemon }: PokemonCardProps) => {
                             </div>
                         </div>
 
-                        {/* Right side - Stats */}
                         <div className="space-y-6">
-                            {/* Physical Stats */}
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Physical Attributes</h3>
                                 <div className="grid grid-cols-2 gap-4">
@@ -71,7 +70,6 @@ const PokemonCard = ({ pokemon }: PokemonCardProps) => {
                                 </div>
                             </div>
 
-                            {/* Combat Stats */}
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Combat Stats</h3>
                                 <div className="grid grid-cols-2 gap-4">
@@ -86,7 +84,6 @@ const PokemonCard = ({ pokemon }: PokemonCardProps) => {
                                 </div>
                             </div>
 
-                            {/* Flee Rate */}
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Flee Rate</h3>
                                 <div className="border rounded-lg p-4">
@@ -109,7 +106,6 @@ const PokemonCard = ({ pokemon }: PokemonCardProps) => {
                 </CardContent>
             </Card>
 
-            {/* Type Effectiveness */}
             <Card className="border-0 shadow-sm">
                 <CardContent className="p-8">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">Type Effectiveness</h2>
@@ -146,10 +142,8 @@ const PokemonCard = ({ pokemon }: PokemonCardProps) => {
                 </CardContent>
             </Card>
 
-            {/* Attacks Section */}
             {pokemon.attacks && <PokemonAttacks attacks={pokemon.attacks} />}
 
-            {/* Evolutions Section */}
             {pokemon.evolutions && pokemon.evolutions.length > 0 && (
                 <PokemonEvolutions evolutions={pokemon.evolutions} />
             )}

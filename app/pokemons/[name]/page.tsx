@@ -8,9 +8,8 @@ import { Button } from '@/components/ui/button';
 import {GET_POKEMON_WITH_EVOLUTIONS} from "@/lib/apollo/quries";
 import {PokemonQueryData, PokemonQueryVariables} from "@/types/pokemons";
 import PokemonCard from "@/components/PokemonCard";
-import PokemonNotFound from "@/components/NotFound";
 import NotFound from "@/components/NotFound";
-import {ChevronLeftIcon, ChevronsLeftRightEllipsis} from "lucide-react";
+import {ChevronLeftIcon} from "lucide-react";
 
 export default function PokemonDetailPage() {
     const params = useParams();

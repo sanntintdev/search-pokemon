@@ -1,0 +1,28 @@
+name: cd.yml
+
+on:
+    push:
+        branches: [master]
+
+jobs:
+    deply:
+        name: Deploy
+        runs-on: ubuntu-latest
+
+        steps:
+            -   name: Checkout repository
+                uses: actions/checkout@v4
+
+            -   name: Set up Node.js
+                uses: actions/setup-node@v5
+                with:
+                    node-version: 22
+
+            -   name: Install Vercel CLI
+                run: npm install -g vercel
+
+            -   name: Deploy to Vercel
+                run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+                env:
+                    VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+                    VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
