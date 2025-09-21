@@ -1,47 +1,54 @@
-'use client'
+'use client';
 
-import {Input} from "@/components/ui/input";
-import {Button} from "@/components/ui/button";
-import React, {useEffect, useState} from "react";
-import {useSearchParams} from "next/navigation";
-import {useRouter} from "next/router";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
-const PokemonSearch = () => {
-    const [searchValue, setSearchValue ] = useState('')
-    const searchParams = useSearchParams();
+interface PokemonSearchProps {
+    onFilterChange?: (filter: string) => void;
+    showNavigateButton?: boolean;
+}
 
-    useEffect(() => {
-        const query = searchParams.get('q');
-        if (query) {
-            setSearchValue(query)
+const PokemonSearch: React.FC<PokemonSearchProps> = ({
+                                                         onFilterChange,
+                                                         showNavigateButton = true
+                                                     }) => {
+    const router = useRouter();
+    const [searchText, setSearchText] = useState("");
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (searchText.trim()) {
+            router.push(`/pokemon/${searchText.trim().toLowerCase()}`);
         }
-    }, [searchParams]);
+    };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        console.log(searchValue)
-    }
-
-    const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchValue(e.target.value)
-    }
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setSearchText(value);
+        onFilterChange?.(value);
+    };
 
     return (
-        <form className="space-y-6" onSubmit={handleSubmit}>
+        <div className="space-y-6">
             <Input
-                placeholder="Enter Pokèmon name..."
+                placeholder="Enter Pokémon name (e.g., Pikachu, Charizard)"
                 className="text-lg p-4"
-                onChange={handleOnChange}
-                value={searchValue}
+                value={searchText}
+                onChange={handleInputChange}
+                autoComplete="off"
             />
-
-            <Button
-                type="submit"
-                className="w-full cursor-pointer text-lg py-3"
-            >
-                Search
-            </Button>
-        </form>
+            {showNavigateButton && (
+                <Button
+                    onClick={handleSubmit}
+                    className="w-full cursor-pointer text-lg py-3"
+                    disabled={!searchText.trim()}
+                >
+                    Go to Pokémon Details
+                </Button>
+            )}
+        </div>
     );
 };
 
