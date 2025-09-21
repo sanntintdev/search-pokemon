@@ -1,8 +1,9 @@
 import type {Metadata} from "next";
-import {Rubik} from "next/font/google";
+import {Outfit} from "next/font/google";
 import "./globals.css";
+import ApolloProviderWrapper from "@/lib/apollo/providerWrapper";
 
-const rubikSans = Rubik({
+const outfit = Outfit({
     subsets: ["latin"],
     weight: ['300', '400', "500",'600', '700'],
     display: 'swap',
@@ -17,9 +18,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     return (
         <html lang="en">
         <body
-            className={`${rubikSans.className} antialiased`}
+            className={`${outfit.className} antialiased`}
         >
-        {children}
+            <ApolloProviderWrapper>
+                {children}
+            </ApolloProviderWrapper>
         </body>
         </html>
     );
