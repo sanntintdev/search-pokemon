@@ -4,7 +4,6 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {
     Pagination,
     PaginationContent,
-    PaginationEllipsis,
     PaginationItem,
     PaginationLink,
     PaginationNext,
@@ -13,7 +12,6 @@ import {
 import PokemonGridCard from "@/components/PokemonGridCard";
 import {useQuery} from "@apollo/client/react";
 import {GET_POKEMONS} from "@/lib/apollo/quries";
-import PokemonGridSkeleton from "@/components/PokemonGridSkeleton";
 import {Pokemon, PokemonsQueryData, PokemonsQueryVariables} from "@/types/pokemons";
 import {generatePageNumbers} from "@/lib/utils";
 
@@ -54,7 +52,9 @@ const PokemonGrid = ({ limit = 150, searchFilter = '', itemsPerPage = 20}: Pokem
 
     if (loading) {
         return (
-            <PokemonGridSkeleton />
+            <div className="flex items-center justify-center py-12">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 "></div>
+            </div>
         )
     }
 

@@ -10,7 +10,7 @@ interface PokemonGridCardProps {
 
 const PokemonGridCard = ({ pokemon} : PokemonGridCardProps) => {
     return (
-        <Link href={`/pokemon/${pokemon.name.toLowerCase()}`}>
+        <Link href={`/pokemons/${pokemon.name.toLowerCase()}`}>
             <Card className="hover:shadow-lg transition-shadow cursor-pointer bg-white border border-gray-200 overflow-hidden">
                 <CardContent className="p-4">
 

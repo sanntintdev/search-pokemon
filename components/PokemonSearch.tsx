@@ -10,17 +10,14 @@ interface PokemonSearchProps {
     showNavigateButton?: boolean;
 }
 
-const PokemonSearch: React.FC<PokemonSearchProps> = ({
-                                                         onFilterChange,
-                                                         showNavigateButton = true
-                                                     }) => {
+const PokemonSearch = ({onFilterChange,showNavigateButton = true}: PokemonSearchProps) => {
     const router = useRouter();
     const [searchText, setSearchText] = useState("");
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (searchText.trim()) {
-            router.push(`/pokemon/${searchText.trim().toLowerCase()}`);
+            router.push(`/pokemons/${searchText.trim().toLowerCase()}`);
         }
     };
 
@@ -45,7 +42,7 @@ const PokemonSearch: React.FC<PokemonSearchProps> = ({
                     className="w-full cursor-pointer text-lg py-3"
                     disabled={!searchText.trim()}
                 >
-                    Go to Pokémon Details
+                    Search
                 </Button>
             )}
         </div>
