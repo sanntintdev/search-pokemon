@@ -14,7 +14,7 @@ const PokemonEvolutions = ({ evolutions }: PokemonEvolutionsProps) => {
     const router = useRouter();
 
     const handleEvolutionClick = (name: string) => {
-        router.push(`/pokemon/${name.toLowerCase()}`);
+        router.push(`/pokemons/${name.toLowerCase()}`);
     };
 
     return (
